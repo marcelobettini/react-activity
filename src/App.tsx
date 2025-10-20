@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Activity, useState } from 'react'
 import './App.css'
 import Sidebar from './components/Sidebar'
 
@@ -8,9 +8,11 @@ export default function App() {
 
   return (
     <section className='section'>
-      {isShowingSidebar && (
+      <Activity mode={isShowingSidebar ? 'visible' : 'hidden'}>
+
         <Sidebar />
-      )}
+      </Activity>
+
       <main>
 
         <button onClick={() => setIsShowingSidebar(!isShowingSidebar)} className=''>
