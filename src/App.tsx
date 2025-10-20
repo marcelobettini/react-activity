@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Activity, useState } from 'react'
 import TabButton from './components/TabButton'
 import Home from './components/Home'
 import Contact from './components/Contact'
@@ -24,9 +24,12 @@ export default function App() {
       </nav>
       <hr />
       <section>
-
-        {activeTab === 'home' && <Home />}
-        {activeTab === 'contact' && <Contact />}
+        <Activity mode={activeTab === 'home' ? 'visible' : 'hidden'}>
+          < Home />
+        </Activity>
+        <Activity mode={activeTab === 'contact' ? 'visible' : 'hidden'}>
+          <Contact />
+        </Activity>
       </section>
 
     </>
