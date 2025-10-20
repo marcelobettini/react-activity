@@ -1,0 +1,10 @@
+button {
+    margin: 1rem;
+    cursor: pointer;
+    width: 80px;
+}
+
+.active {
+    color: tomato;
+    background-color: rgb(198, 198, 198);
+}

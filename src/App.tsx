@@ -1,26 +1,34 @@
-import { Activity, useState } from 'react'
-import './App.css'
-import Sidebar from './components/Sidebar'
-
+import { useState } from 'react'
+import TabButton from './components/TabButton'
+import Home from './components/Home'
+import Contact from './components/Contact'
 
 export default function App() {
-  const [isShowingSidebar, setIsShowingSidebar] = useState(true)
+  const [activeTab, setActiveTab] = useState('home')
 
   return (
-    <section className='section'>
-      <Activity mode={isShowingSidebar ? 'visible' : 'hidden'}>
+    <>
+      <nav style={{ display: 'flex' }}>
+        <TabButton
+          isActive={activeTab === 'home'}
+          onClick={() => setActiveTab('home')}
+        >
+          Home
+        </TabButton>
+        <TabButton
+          isActive={activeTab === 'contact'}
+          onClick={() => setActiveTab('contact')}
+        >
+          Contact
+        </TabButton>
+      </nav>
+      <hr />
+      <section>
 
-        <Sidebar />
-      </Activity>
+        {activeTab === 'home' && <Home />}
+        {activeTab === 'contact' && <Contact />}
+      </section>
 
-      <main>
-
-        <button onClick={() => setIsShowingSidebar(!isShowingSidebar)} className=''>
-          {isShowingSidebar ? 'Hide Sidebar' : 'Show Sidebar'}
-        </button>
-        <h1>Main content</h1>
-      </main>
-
-    </section>
+    </>
   )
 }
